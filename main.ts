@@ -3,8 +3,9 @@
 //
 // A laptop, down to its last percent of battery, spends it on the one
 // thing it has left to say: it quits. The program writes exactly that
-// one line to /output/entry.txt and nothing else. No network, no input,
-// no secrets — just the line.
+// one line to /output/entry.txt and prints it to stdout too, so the
+// line is the program's whole output either way you run it. No network,
+// no input, no secrets — just the line.
 
 import { mkdirSync, writeFileSync } from "node:fs";
 
@@ -31,3 +32,4 @@ const entry = validateEntry(line);
 
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", entry, "utf8");
+console.log(entry);
